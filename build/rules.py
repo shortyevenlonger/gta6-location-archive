@@ -4,6 +4,7 @@ FIELDS="gtadb_id game_building real_place address lat lon status how_checked ima
 REQUIRED={"gtadb_id":"gtadb number","lat":"coordinates","lon":"coordinates","status":"status","how_checked":"how checked","imagery_date":"imagery date","reason":"reason","contributor":"contributor"}
 STATUS=["Match","Likely","Partial","Lead","Not a match","Glanced at, no match","Couldn't check"]
 HOW=["SV","PH","A+","A-","A","IMG","DATA"]
+KINDS=["Church","Possible church","Water tower","Possible water tower"]      # the list of places worth checking
 LIMIT=dict(reason=1500,address=200,real_place=200,game_building=200,link=600,contributor=60,imagery_date=80,date_checked=20,reviewed_by=60)
 def metres(a,b,c,d): r=math.pi/180; return math.hypot((d-b)*r*math.cos((a+c)/2*r),(c-a)*r)*6371000
 def problems(r):

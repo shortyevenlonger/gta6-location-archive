@@ -19,4 +19,6 @@ T=build.load(); X=build.existing(T); w=rules.warnings(r,X); ok(any("L278-hand-13
 ok(not any("duplicate" in x for x in rules.warnings({**r,"gtadb_id":"L657"},X)),"the same place for another game building is not a duplicate")
 t=submission.reply({**r},["@everyone ![x](http://x)"],[]); ok("@everyone" not in t and "![" not in t,"replies can't ping people or show pictures")
 ok(build.safe("=1+1")=="'=1+1" and build.safe("-81.2")=="-81.2" and build.safe("-cmd")=="'-cmd","spreadsheet formulas are made harmless")
+X=T["places_index"]; ok(len(X)>1000 and all(p["kind"] in rules.KINDS for p in X),"the churches and water towers list loads"); ok(not {"status","how_checked","gtadb_id"}&set(X[0]),"the list never claims a place was checked"); ok(not {p["index_id"] for p in X}&{p["real_place_id"] for p in T["real_places"]},"listed places stay apart from checked ones")
+bad=dict(T,places_index=X+[dict(X[0])]); ok(any("share the same ID" in b for b in build.validate(bad)),"a repeated listed place is refused")
 print(f"All {n} tests passed")
