@@ -9,3 +9,5 @@ jobs:
         with: {persist-credentials: false}
       - run: python3 build/selftest.py
       - run: python3 build/build.py
+      - name: The scripts have no typing mistakes
+        run: for f in _site/site/*.js; do node --check "$f"; done

@@ -1,6 +1,6 @@
 """Builds the website into _site from source/*.csv and additions/*.csv. Needs only Python 3.8 or later.
 Stops with an error, and publishes nothing, if any check breaks a rule."""
-import csv,datetime,glob,json,os,re,shutil,sys
+import csv,datetime,glob,hashlib,json,os,re,shutil,sys
 import counties,rules
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def load():
@@ -63,6 +63,9 @@ def write(T,out):
     c=lambda n:[k for k in T[n][0] if k!="map_link"]
     db=dict(public=True,repo=repo,games=pack(T["game_buildings"],c("game_buildings")),places=pack(T["real_places"],c("real_places")),checks=pack(T["checks"],c("checks")),sweeps=pack(T["sweeps"],c("sweeps")),issues=pack(T["needs_fixing"],["kind","record","detail"]),built=str(datetime.date.today()))
     with open(f"{out}/site/data.js","w",encoding="utf-8") as f: f.write("window.DB="+json.dumps(db,ensure_ascii=False,separators=(",",":")).replace("</","<\\/").replace("\u2028"," ").replace("\u2029"," ")+";")
+    h=lambda m:hashlib.sha256(open(f"{out}/{m}","rb").read()).hexdigest()[:10]      # a new address for each changed file, so browsers never mix old and new
+    s=open(f"{out}/index.html",encoding="utf-8").read(); s=re.sub(r'(src|href)="(site/[^"?]+)"',lambda m:f'{m[1]}="{m[2]}?v={h(m[2])}"',s)
+    with open(f"{out}/index.html","w",encoding="utf-8",newline="\n") as f: f.write(s)
 def main():
     T=load(); n=len(T["checks"]); bad=add(T)+validate(T)
     if bad: print("NOT BUILT. Fix these first:\n- "+"\n- ".join(bad[:40])); return 1

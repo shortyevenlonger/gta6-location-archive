@@ -5,6 +5,7 @@ A searchable record of real places already checked against buildings in GTA VI: 
 **Site:** https://shortyevenlonger.github.io/gta6-location-archive/
 
 - **Add a check:** use "Add a check" on the site, or the "New check" form under Issues.
+- **Measure a game picture:** "Photo tools" works out sizes, gets a picture ready for an image search, and finds real buildings of the same size. Pictures stay in your browser.
 - **Help review:** read [CONTRIBUTING.md](CONTRIBUTING.md).
 
 No match here is confirmed by Rockstar. This is a fan project, not linked to Rockstar Games. L numbers are building numbers from [gtadb.org](https://gtadb.org), which has thousands more matches. This project adds to it and doesn't replace it.

@@ -51,15 +51,15 @@ document.addEventListener("click",e=>{const r=e.target.closest("[data-rec]");if(
 
 /* ---------- map ---------- */
 let map,cluster,circle,pin,base;const off=new Set(),mk=new Map();
-const F={game:"",how:"",state:"",county:"",type:""};
+const F={game:"",how:"",state:"",county:"",type:"",min:"",max:""};
 function marker(c){let m=mk.get(c.check_id);if(m)return m;const z=c.status.startsWith("Glanced")||c.status.startsWith("Not sure")?18:26;
  m=L.marker([c.p.lat,c.p.lon],{icon:L.divIcon({className:"mk",iconSize:[z,z],html:icon(c.status)}),title:`${gname(c.g)}: ${c.status}`,alt:`${c.status}, ${gname(c.g)}`,zIndexOffset:900-ST[c.status].rank*100});m.on("click",()=>openRec(c.check_id));mk.set(c.check_id,m);return m}
 const TILE={street:["https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}","Map: Esri, HERE, Garmin, USGS, OpenStreetMap contributors"],aerial:["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}","Imagery: Esri, Maxar, Earthstar Geographics and the GIS User Community"]};
 if(PUB){const web=/^http/.test(location.protocol),us="Map: U.S. Geological Survey, The National Map";   // OpenStreetMap refuses pages opened from disk, so those get the USGS map
  TILE.street=web?["https://tile.openstreetmap.org/{z}/{x}/{y}.png",'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',19]:["https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer/tile/{z}/{y}/{x}",us,16];
  TILE.aerial=["https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}",us+", USDA (United States only)",16]}
-function setBase(k){if(base)map.removeLayer(base);base=L.tileLayer(TILE[k][0],{attribution:TILE[k][1],maxZoom:19,maxNativeZoom:TILE[k][2]||19}).addTo(map);$$("#maptype button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.b===k))}
-function passes(c,skipStatus){const p=c.p;return has(p)&&(skipStatus||!off.has(c.status))&&(!F.game||c.gtadb_id===F.game)&&(!F.how||(F.how==="none"?!c.how_checked:c.how_checked===F.how))&&(!F.state||p.state===F.state)&&(!F.county||p.county===F.county)&&(!F.type||(F.type==="none"?!p.types.length:p.types.includes(F.type)))}
+function setBase(k){if(base)map.removeLayer(base);base=L.tileLayer(TILE[k][0],{attribution:TILE[k][1],maxZoom:19,maxNativeZoom:TILE[k][2]||19}).addTo(map);$$("#maptype [data-b]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.b===k))}
+function passes(c,skipStatus){const p=c.p;return has(p)&&(skipStatus||!off.has(c.status))&&(!F.game||c.gtadb_id===F.game)&&(!F.how||(F.how==="none"?!c.how_checked:c.how_checked===F.how))&&(!F.state||p.state===F.state)&&(!F.county||p.county===F.county)&&(!F.type||(F.type==="none"?!p.types.length:p.types.includes(F.type)))&&(!F.min||+p.footprint_m2>=+F.min)&&(!F.max||p.footprint_m2&&+p.footprint_m2<=+F.max)}
 function drawMap(fit){const base=live.filter(c=>passes(c,true)),n=tally(base,c=>c.status),show=base.filter(c=>!off.has(c.status));cluster.clearLayers();cluster.addLayers(show.map(marker));
  STATUS.forEach(s=>{const e=$(`[data-n="${s[1]}"]`);if(e)e.textContent=num(n.get(s[0])||0)});$("#fcount").textContent=`(${num(show.length)} shown)`;if(fit&&show.length)map.fitBounds(L.latLngBounds(show.map(c=>[c.p.lat,c.p.lon])),{maxZoom:15,padding:[30,30]})}
 function initMap(){map=L.map("map",{zoomControl:false,minZoom:2,worldCopyJump:true}).setView(innerWidth<820?[27.6,-81.6]:[28.2,-82.4],innerWidth<820?6:7);L.control.zoom({position:"bottomright"}).addTo(map);L.control.scale().addTo(map);setBase("street");
@@ -74,7 +74,7 @@ function initMap(){map=L.map("map",{zoomControl:false,minZoom:2,worldCopyJump:tr
  opts($("#f-type"),[...tally(live,c=>c.p.types.length?c.p.types:["none"])].sort((a,b)=>b[1]-a[1]).map(([k,n])=>[k,`${k==="none"?"not recorded":k} (${num(n)})`]),"Any");
  $("#filters").addEventListener("change",e=>{const k=e.target.id.slice(2);if(k==="game"){const v=e.target.value.trim(),u=v.toUpperCase(),g=gm.get(/^\d+$/.test(v)?"L"+v:u)||G.find(x=>x.name&&x.name.toLowerCase()===v.toLowerCase())||(v.length>2?G.find(x=>x.name&&x.name.toLowerCase().includes(v.toLowerCase())):null);if(v&&!g){e.target.setCustomValidity("No game building with that name or number");e.target.reportValidity();return}e.target.setCustomValidity("");F.game=g?g.gtadb_id:"";if(g)e.target.value=`${g.gtadb_id}`}else F[k]=e.target.value;if(k==="state"){F.county="";counties()}drawMap(true)});
  $("#f-game").addEventListener("input",e=>e.target.setCustomValidity(""));
- $("#freset").onclick=()=>{resetFilters();drawMap()};drawMap()}
+ $("#freset").onclick=()=>{resetFilters();drawMap()};if(window.mapRuler&&$("#mbtn"))mapRuler();drawMap()}
 function counties(){const s=F.state,e=$("#f-county");opts(e,s?[...tally(live.filter(c=>c.p.state===s),c=>c.p.county)].sort((a,b)=>a[0].localeCompare(b[0])).map(([k,n])=>[k,`${k} (${num(n)})`]):[],s?"Any":"Pick a state first");e.disabled=!s}
 function resetFilters(){for(const k in F)F[k]="";$$("#filters input,#filters select").forEach(x=>x.value="");off.clear();$$("#keylist input").forEach(x=>x.checked=true);counties()}
 function showOnMap(id){const c=cm.get(id);if(dlg.open)dlg.close();goto("#/map");resetFilters();drawMap();$("#q").value=`${c.p.lat}, ${c.p.lon}`;lookup(c.p.lat,c.p.lon)}
@@ -174,6 +174,6 @@ function save(){try{localStorage.setItem(DK,JSON.stringify(drafts));return true}
 function route(){const [h,q]=(location.hash||"#/map").slice(2).split("?"),[v,...r]=h.split("/"),id=decodeURIComponent(r.join("/")),isMap=!v||v==="map";if(dlg.open)dlg.close();$("#mapview").hidden=!isMap;page.hidden=isMap;
  $$("nav a").forEach(a=>{const k=a.hash.slice(2);(k===(v||"map")||(k==="games"&&v==="game"))?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current")});
  if(isMap){if(!map)initMap();else map.invalidateSize();document.title="GTA VI real-location archive";return}
- const V={found:vFound,near:vNear,games:vGames,game:()=>vGame(id),key:vKey,methods:()=>page.innerHTML=METHODS,downloads:vDown,gaps:vGaps,add:()=>vAdd(new URLSearchParams(q||"")),record:()=>{const c=cm.get(id);page.innerHTML=c?record(c):"<h1>No such record</h1><p><a href='#/map'>Check a place</a></p>"}};
+ const V={tools:()=>vTools(),found:vFound,near:vNear,games:vGames,game:()=>vGame(id),key:vKey,methods:()=>page.innerHTML=METHODS,downloads:vDown,gaps:vGaps,add:()=>vAdd(new URLSearchParams(q||"")),record:()=>{const c=cm.get(id);page.innerHTML=c?record(c):"<h1>No such record</h1><p><a href='#/map'>Check a place</a></p>"}};
  (V[v]||(()=>page.innerHTML="<h1>Page not found</h1><p><a href='#/map'>Check a place</a></p>"))();document.title=($("h1,h2",page)?.textContent||"Archive")+" · GTA VI real-location archive";scrollTo(0,0)}
 addEventListener("hashchange",route);addEventListener("popstate",route);route();
