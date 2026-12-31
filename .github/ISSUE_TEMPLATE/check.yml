@@ -1,0 +1,31 @@
+name: New check
+description: Tell us about a real place you compared with a GTA VI building
+title: "[Check] "
+body:
+  - type: markdown
+    attributes:
+      value: One form is one game building against one real place. Don't name residents or owners, and don't attach photos.
+  - {type: input, id: gtadb_id, attributes: {label: gtadb number, placeholder: L278}, validations: {required: true}}
+  - {type: input, id: game_building, attributes: {label: Game building name}}
+  - {type: input, id: coords, attributes: {label: Coordinates of the real place, placeholder: "28.24462, -81.24631"}, validations: {required: true}}
+  - {type: input, id: real_place, attributes: {label: Real place name}}
+  - {type: input, id: address, attributes: {label: Address}}
+  - type: input
+    id: status
+    attributes: {label: Status, description: "One of: Match; Likely; Partial; Lead; Not a match; Glanced at, no match; Couldn't check"}
+    validations: {required: true}
+  - type: input
+    id: how_checked
+    attributes: {label: How checked, description: "SV = Street View, PH = ground photo, A+ = sharp aerial, A- = small aerial tile, A = aerial, sharpness not noted, IMG = image search only, DATA = scored by computer"}
+    validations: {required: true}
+  - {type: input, id: imagery_date, attributes: {label: Date of the picture you used, placeholder: May 2014}, validations: {required: true}}
+  - {type: textarea, id: reason, attributes: {label: Reason, description: What matches and what doesn't}, validations: {required: true}}
+  - {type: input, id: confidence, attributes: {label: Confidence %}}
+  - {type: input, id: link, attributes: {label: Link, placeholder: "https://"}}
+  - {type: input, id: contributor, attributes: {label: Your name or handle, description: This is shown on the site}, validations: {required: true}}
+  - type: checkboxes
+    id: agree
+    attributes:
+      label: Before you send
+      options:
+        - {label: "This check is my own work, and it may be published on the site with my handle", required: true}

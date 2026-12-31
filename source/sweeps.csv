@@ -1,0 +1,33 @@
+﻿sweep_id,gtadb_id,area_and_filter,list_size,how_looked_at,what_was_missed,source,states,wide
+SW01,L657,"FAA list, US-area tanks 175-300 ft",1097,"aerial zoom 19, mostly 2014","Many list positions are off or predate the tower, those are not ruled out",This project's research notes,,yes
+SW02,L657,FAA tanks: Florida 90 ft and up; West Coast 110 ft and up (first 180 of 188); part of GA/AL 150-180 ft,,small aerial tiles,150-180 ft elsewhere not done; about 39 in refinery clusters or over 290 ft skipped in this pass,This project's research notes,AL CA FL GA OR WA,
+SW03,L657,"OpenStreetMap water towers, Florida",595,"small tiles, current imagery",Demolished towers missed,This project's research notes,FL,
+SW04,L657,"OpenStreetMap water towers, box around Georgia",1603,"small tiles, current imagery",Demolished towers missed,This project's research notes,GA,
+SW05,L657,"OpenStreetMap towers in CA, NV, OR, WA, UT",1739,very small tiles,"Nearly all, not every one",This project's research notes,CA NV OR UT WA,
+SW06,L657,"OpenStreetMap towers near track and a level crossing, South, Midwest, Northeast",534,small tiles,,This project's research notes,,yes
+SW07,L657,"Towers near a railway: Florida all, GA/SC/AL first 300 of 335",,small tiles,,This project's research notes,AL FL GA SC,
+SW08,L657,"Towers as mapped in 2016: 150 vanished ones, TN/KY 404, IL/IN 959",1513,"2014 aerials, small tiles","OpenStreetMap was thin in 2016. Not loaded: Ohio to New York, New England, IA, MN/WI/MI, Plains, West",This project's research notes,IL IN KY TN,
+SW09,L657,"Ground photos, Wikimedia and Flickr, pre-2017",,photos,Not every page of each state,This project's research notes,,yes
+SW10,L1999,"FAA stacks, 12 southern states",398,"small tiles, mostly 2014",,This project's research notes,,yes
+SW11,L1999,"OpenStreetMap single-chimney sites, eastern US (count approximate)",3570,"small tiles, mostly 2014",Sites with 3 or more chimneys and unmapped ones not viewed; about 90 far-northern had no picture,This project's research notes,,yes
+SW12,L1999,"OpenStreetMap single-chimney sites, west",768,"small tiles, mostly 2014",,This project's research notes,,yes
+SW13,L1999,"Named power, pump, boiler, steam and ice houses, LA to NC",159,small 2014 tiles,A few blank or not built yet,This project's research notes,AL FL GA LA MS NC SC,
+SW14,L1726,"OpenStreetMap Florida footbridge ways, ranked by how much they loop",12248,"computer ranked, only the best viewed",Demolished bridges and other states not done,This project's research notes,FL,
+SW15,L2032,"Buildings near Florida rail, first scan",3617,698 of the right shape viewed from above,,This project's research notes,FL,
+SW16,L2032,"Florida industrial, farm and unclassified, any location",3944,top 304 by roof steepness viewed,,This project's research notes,FL,
+SW17,L2032,"Buildings near Florida rail, bigger scan",8678,top 864 by roof steepness viewed,"Government, school and church left out",This project's research notes,FL,
+SW18,L2032,"Florida by rail, new steepness test",3494,about 320 viewed,,This project's research notes,FL,
+SW19,L2032,"Florida any location, -83.0 to -80.0",6673,about 290 viewed,403 of 435 boxes done; west of -83.0 weak,This project's research notes,FL,
+SW20,L2032,Georgia by rail,2977,about 250 viewed,,This project's research notes,GA,
+SW21,L2032,Louisiana by rail,1642,220 viewed,,This project's research notes,LA,
+SW22,L2032,Alabama by rail,1520,74 viewed,,This project's research notes,AL,
+SW23,L2032,South Carolina by rail,1244,80 viewed,,This project's research notes,SC,
+SW24,L2032,Florida and Georgia buildings with recorded height 9-32 m,,about 270 viewed,Heights missing for most of inland Florida,This project's research notes,FL GA,
+SW25,L278,"Florida, every county, 3,300-8,000 m2 (lists FL_A, FL_B, FL_C)",,"2014 aerials, small tiles","Residential, education and assembly left out. Rows are in buildings_checked_for_L278.csv",This project's research notes,FL,
+SW26,L278,"Georgia, every county, industrial and unclassified (list GA_A)",1094,"2014 aerials, small tiles","Commercial and government left out, and longer shapes",This project's research notes,GA,
+SW27,L278,"Every US county, 2,600-8,500 m2, outline scoring",,"computer scored, best ones viewed","Lower scores not viewed, exact cut-offs not all recorded",This project's research notes,,
+SW28,L278,"Unfiltered by shape: Ocala, Augusta/Aiken, Raiford/Starke/Lake City, and 14 rural/coastal FL counties",,2014 aerials,,This project's research notes,FL GA SC,
+SW29,L278,"Larger 8,500-24,000 m2 in FL, GA, SC, AL; small 1,500-2,600 m2 in FL",,"2014 aerials, small tiles; small FL ones top 80 only",Only the top 80 of the small Florida list,This project's research notes,AL FL GA SC,
+SW30,L278,"Google Lens: front view and green warehouse, word filters for Florida, Georgia and LoopNet",,image search,Rear view not run,This project's research notes,FL GA,
+SW31,L657,158 FAA tall-tank spots that were empty or unclear,158,2014 aerials,,This project's research notes,,
+SW32,L1999,"Lens on three views, about 12 word searches of 60 results; Wikimedia engineering-survey photos (first 390 of about 630); Flickr pre-2017 (about 230 of the first results)",,image search and photos,Rest of the Wikimedia and Flickr sets,This project's research notes,,yes

@@ -1,0 +1,5 @@
+Leaflet 1.9.4: BSD 2-Clause License. https://github.com/Leaflet/Leaflet/blob/main/LICENSE
+Copyright (c) 2010-2023, Volodymyr Agafonkin. Copyright (c) 2010-2011, CloudMade. All rights reserved.
+
+Leaflet.markercluster 1.5.3: MIT License. https://github.com/Leaflet/Leaflet.markercluster/blob/master/MIT-LICENCE.txt
+Copyright 2012 David Leaver

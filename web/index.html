@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GTA VI real-location archive</title>
+<link rel="stylesheet" href="site/vendor/leaflet.css"><link rel="stylesheet" href="site/vendor/markercluster.css"><link rel="stylesheet" href="site/style.css"></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="m-match" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="#1a7f4b" stroke="#fff" stroke-width="1.5"/><path d="M7 12.5l3.4 3.4L17 9" fill="none" stroke="#fff" stroke-width="2.6"/></symbol>
+<symbol id="m-likely" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="#1f6fd1" stroke="#fff" stroke-width="1.5"/><text x="12" y="17" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">?</text></symbol>
+<symbol id="m-partial" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.8" fill="#fff" stroke="#7a3fb8" stroke-width="2.4"/><path d="M12 2.2a9.8 9.8 0 0 0 0 19.6z" fill="#7a3fb8"/></symbol>
+<symbol id="m-lead" viewBox="0 0 24 24"><path d="M12 1.2l3.2 6.9 7.5.8-5.6 5.1 1.6 7.4L12 17.7l-6.7 3.7L6.9 14 1.3 8.9l7.5-.8z" fill="#f2c200" stroke="#6e5400" stroke-width="1.2"/></symbol>
+<symbol id="m-no" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2" fill="#c22f2f" stroke="#fff" stroke-width="1.5"/><path d="M7.5 7.5l9 9m0-9l-9 9" stroke="#fff" stroke-width="2.6"/></symbol>
+<symbol id="m-glance" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6" fill="#68717a" stroke="#fff" stroke-width="1.5"/></symbol>
+<symbol id="m-unsure" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.5" fill="#fff" stroke="#68717a" stroke-width="2.6"/></symbol>
+<symbol id="m-gtadb" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="#0b7c7c" stroke="#fff" stroke-width="1.5"/><text x="12" y="17" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">G</text></symbol>
+<symbol id="m-blocked" viewBox="0 0 24 24"><path d="M12 1.8l10.8 19.6H1.2z" fill="#d05f08" stroke="#fff" stroke-width="1.3"/><text x="12" y="19" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">!</text></symbol>
+</defs></svg>
+<header><a class="brand" href="#/map">GTA VI real-location archive</a>
+<nav aria-label="Main"><a href="#/map">Check a place</a><a href="#/found">Found</a><a href="#/near">Near / inspired</a><a href="#/games">Game buildings</a><a href="#/key">Key</a><a href="#/methods">Methods</a><a href="#/add">Add a check</a><a href="#/downloads">Downloads</a><a href="#/gaps">Gaps</a></nav></header>
+<main id="mapview" hidden>
+ <section id="panel">
+  <form id="lookup"><h1>Has this been checked?</h1><label for="q">Paste coordinates, a Google Maps link or an address</label>
+   <div class="qrow"><input id="q" autocomplete="off" placeholder="28.24462, -81.24631"><button class="go">Check</button></div>
+   <div class="near"><label>Within <select id="rad"><option value="50">50 m</option><option value="150" selected>150 m</option><option value="500">500 m</option><option value="2000">2 km</option><option value="10000">10 km</option></select></label><button type="button" id="clear" class="link" hidden>Clear</button></div></form>
+  <div id="result" aria-live="polite"></div>
+  <details id="filters"><summary>Filter the map <span id="fcount"></span></summary><div class="fgrid">
+   <label>Game building<input id="f-game" list="gamelist" placeholder="Name or L number"></label><datalist id="gamelist"></datalist>
+   <label>How checked<select id="f-how"></select></label><label>State<select id="f-state"></select></label><label>County<select id="f-county"></select></label><label>Type<select id="f-type"></select></label>
+   <button type="button" id="freset">Reset filters</button></div></details>
+ </section>
+ <section id="mapwrap"><div id="map"></div><div id="keybox"><button id="keybtn" aria-expanded="true" aria-controls="keylist">Key</button><div id="keylist"></div></div><div id="maptype"><button data-b="street" aria-pressed="true">Map</button><button data-b="aerial" aria-pressed="false">Aerial</button></div></section>
+</main>
+<main id="page" hidden></main>
+<dialog id="dlg" aria-label="Record"><div class="dbar"><a id="dlink" href="#">Link to this record</a><button id="dclose">Close</button></div><div id="dbody"></div></dialog>
+<footer>No match here is confirmed by Rockstar. L numbers are building numbers from <a href="https://gtadb.org" target="_blank" rel="noopener">gtadb.org</a>, which has thousands more matches. This is a fan project, not linked to Rockstar Games.</footer>
+<noscript>This archive needs JavaScript.</noscript>
+<script src="site/vendor/leaflet.js"></script><script src="site/vendor/markercluster.js"></script><script src="site/data.js"></script><script src="site/pages.js"></script><script src="site/app.js"></script>
+</body></html>
